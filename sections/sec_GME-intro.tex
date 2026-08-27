@@ -1,0 +1,370 @@
+\section{Introduction to Genuine Multipartite Entanglement}
+
+
+\begin{definition}[Separability~\cite{Guhne-Toth_2009}]\label{def:sep}
+    A state $\varrho$ is called \textbf{\textit{separable}} if there exists a bipartition of the Hilbert space $\mathcal{H} = \mathcal{H}_A\otimes\mathcal{H}_{\overline{A}}$ such that
+    \begin{equation}\label{eq:sep-def}
+        \varrho^{\mrm{sep}}_{A|\overline{A}} = \sum_{n} p_n \rho^{(A)}_n
+        \otimes \rho^{(\overline{A})}_n
+    \end{equation}
+    where each component $\rho^{(A/\overline{A})}_n$ is a density matrix acting on the subspace $\mathcal{H}_A$ and $\mathcal{H}_{\overline{A}}$. Weights $p_n$ are convex, satisfying $0\leq p_n\leq 1\forall n$ and $\sum_{n}p_n = 1$. In other words, $\lrg{p_n}$ is a \textit{probability distribution}. A state that is separable with respect to a bipartition $A|\overline{A}$ is denoted by $\bog{\varrho^{\mrm{sep}}_{A|\overline{A}}}$. Such a state is often referred to as a \textit{classically correlated} state. 
+\end{definition}
+The fact that two physical observables supported on $A$ and $\overline{A}$, respectively, are \textit{classically correlated} if the state is separable with respect to $A|\overline{A}$ can be understood from computing their correlation function. Suppose that the density matrix takes the form of Eq.~\eqref{eq:sep-def}, then the correlation of two operators $\mathcal{O}_A$ and $\mathcal{O}_{\overline{A}}$ is 
+\[
+\anglelr{\mathcal{O}_A\mathcal{O}_{\overline{A}}} = \sum_{n} p_n \Tr_{A}\lr{\rho^{(A)}_n\mathcal{O}_A} \Tr_{\overline{A}}\lr{\rho^{(\overline{A})}_n\mathcal{O}_{\overline{A}}} = \sum_{n} p_n \anglelr{\mathcal{O}_A}_n \anglelr{\mathcal{O}_{\overline{A}}}_n.
+\]
+This result implies that the observables can be measured locally in two spatially separated regions, respectively. After that, the correlation can be computed using classical probability theory with the given probability distribution $\lrg{p_n}$, rendering the result no different from a classical theory with hidden variables.
+
+% Here, I adopt the definition used in Ref.~\cite{Guhne-Toth_2009}. The components $\rho^{(A/\overline{A})}_n$ may or may not be pure states. In this regard, this definition is different from that used in Ref.~\cite{Jungnitsch-Moroder-Guhne_2011} and Ref.~\cite{Lyu-Chandorkar-Kapoor-Takei-Sorensen-Witczak-Krempa_2026}, where the definition of separability requires those components to be pure. Later, in Lemma~\ref{lemma:sep-zero-neg}, we will see that \textbf{the separable states given by Eq.~\eqref{eq:sep-def} are states that have zero negativity.}
+
+Notice that the form~\eqref{eq:sep-def} in Def.~\ref{def:sep} is equivalent to the following expression
+\begin{equation}\label{eq:sep-def-pure}
+    \varrho^{\mrm{sep}}_{A|\overline{A}} = \sum_{n} p_n \ket{\psi_n^{(A)}}\bra{\psi^{(A)}_n} \otimes \ket{\psi^{(\overline{A})}_n}\bra{\psi^{(\overline{A})}_n}
+\end{equation}
+with the density matrix in each component being replaced with a pure state. To see this, one can expand the density matrices in different components of Eq.~\eqref{eq:sep-def} into mixtures of pure states
+\[
+\rho_n^{(A)} \to \sum_{k} q^{(A)}_{n,k} \ket{\psi_{k,n}^{(A)}}\bra{\psi_{k,n}^{(A)}}
+\]
+where $\lrg{q^{(A)}_{n,k}}$ is a probability distribution normalized as $\sum_{k}q^{(A)}_{n,k} = 1 \;\forall n$, then the separable density matrix can be rewritten in the form of a mixture of pure states
+\begin{equation}\label{eq:sep-relabel}
+    \varrho^{\mrm{sep}}_{A|\overline{A}} 
+    = 
+    \sum_{n}  
+    \sum_{k}
+    \sum_{k'}
+    p_n
+    q^{(A)}_{n,k}
+    q^{(\overline{A})}_{n,k'}
+    \ket{\psi_{n,k}^{(A)}}\bra{\psi^{(A)}_{n,k}} 
+    \otimes 
+    \ket{\psi^{(\overline{A})}_{n.k'}}\bra{\psi^{(\overline{A})}_{n.k'}}
+\end{equation}
+Grouping three probability distributions into a single one: $p_nq^{(A)}_{n,k}q^{(\overline{A})}_{n,k'} \to p_{n,k,k'}$. The new variables also form a probability distribution, since each component is non-negative, and the following normalization condition holds
+\[
+\sum_{n,k,k'}  
+p_{n,k,k'}
+=
+\sum_{n}  
+p_n
+\sum_{k}
+q^{(A)}_{n,k}
+\sum_{k'}
+q^{(\overline{A})}_{n,k'}
+=
+1
+\]
+After proper labeling, \textbf{\textit{Eq.~\eqref{eq:sep-relabel} reduces to Eq.~\eqref{eq:sep-def-pure}, and we conclude that the definition Eq.~\eqref{eq:sep-def-pure} constructed in terms of pure states is equivalent to Def.~\ref{def:sep}}}.
+
+\begin{definition}[Full separability]\label{def:fsp}
+    If a system $\Lambda$ is divided into $n$-parties $\Lambda \to A_1|A_2|\cdots|A_n$, then a state $\varrho^{\mrm{fsp}}$ is called \textit{fully separable} if it can be expressed as
+    \begin{equation}\label{eq:fsp-def}
+        \varrho^{\mrm{fsp}} = \sum_{k} p_k \rho^{(A_1)}_{k} \otimes \rho^{(A_2)}_{k} \otimes \cdots \otimes \rho^{(A_n)}_{k}
+    \end{equation}
+    where $\lrg{p_k}$ is a probability distribution, and every component $\rho_k^{(A_i)}$ is a valid density matrix.
+\end{definition}
+Again, \textbf{\textit{each component $\rho_k^{(A_i)}$ may or may not be pure, since both cases are equivalent to each other}}. The proof is similar to what we used when proving Eq.~\eqref{eq:sep-def} is equivalent to Eq.~\eqref{eq:sep-def-pure}. If a state of a spin-1/2 system $\Lambda$ is divided into $\abs{\Lambda}$ parties, which means every party contains only one spin, then a fully separable state under this partition can be expressed as
+\begin{equation}\label{eq:fsp-decomp}
+    \varrho_{s} = \sum_{k} p_k \bigotimes_{i\in\Lambda}\lr{\frac{\mathds{1} + \bo{v}_i^{(k)}\cdot\bog{\sigma}_i}{2}}
+    =
+    \frac{1}{2^{\abs{\Lambda}}}
+    \sum_{A\subset\Lambda} 
+    \mathop{\sum_{\lrg{\mu}_A}}_{\mu=x,y,z}
+    \lr{ 
+        \sum_{k} p_k 
+        \prod_{i\in A}v^{(k)\mu_i}_i
+    }
+    \bigotimes_{i\in A}\sigma_i^{\mu_i}
+\end{equation}
+where $\bo{v}_i^{(k)} = (v_i^{(k)x}, v_i^{(k)y}, v_i^{(k)z})$ with $\abs{\bo{v}_i^{(k)}}\leq 1$ is a vector with three components. The constraint on the vector's magnitude ensures that each density matrix is positive definite.
+
+\begin{definition}[Micropartition]\label{def:micropartition}
+    For a quantum mechanical system $\Lambda$ composed of $\abs{\Lambda}$ elementary degrees of freedom, e.g., spins, fermions, and bosons, a \textit{\textbf{micropartition}} of $\Lambda$ is a partition that divides the system into $\abs{\Lambda}$ parties, $\Lambda\to A_1|A_2|\cdots|A_{\abs{\lambda}}$, where each party $A_i$ contains only one elementary degree of freedom.
+\end{definition}
+It is then obvious that the expression \textbf{\textit{Eq.~\eqref{eq:fsp-decomp} is the most general form of a fully separable state with respect to a micropartition of a spin-1/2 system}}. In the meantime, since Pauli operators are the generators of $SU(2)$ operators and bear a $\mathbb{Z}_2$ feature, the density matrix of a spin-1/2 system can also be expressed as
+\begin{equation}\label{eq:spin-rho-general}
+    \varrho_s = \frac{1}{2^{\abs{\Lambda}}}
+    \sum_{A\subset \Lambda} 
+    \sum_{\lrg{\mu}_A} 
+    \Anglelr{\bigotimes_{i\in A}\sigma^{\mu_i}_i}
+    \bigotimes_{i\in A}\sigma^{\mu_i}_i
+\end{equation}
+Comparing Eq.~\eqref{eq:spin-rho-general} with Eq.~\eqref{eq:fsp-decomp}, we obtain a relation between the vectors $\lrg{\bo{v}^{(k)}_i}$, the probability distribution $\lrg{p_k}$, and the multi-spin correlation functions:
+\begin{equation}\label{eq:fsp-hierarch-general}
+    \Anglelr{\prod_{i\in A} v^{\mu_i}_i}_{\mrm{cl}}
+    :=
+    \sum_{k} p_k
+    \prod_{i\in A} v^{(k)\mu_i}_i
+    =
+    \Anglelr{\bigotimes_{i\in A}\sigma^{\mu_i}_i}
+\end{equation}
+Or, comparing both sides term by term to obtain a series of relations
+\begin{equation}\label{eq:fsp-hierarchy}
+\left\{
+    \begin{aligned}
+        \anglelr{v^{\mu}_i}_{\mrm{cl}} &:= \arrequ{\sum_{n}p_n v^{(n)\mu}_i = \anglelr{\sigma_i^{\mu}}} \\
+        \anglelr{v^{\mu}_i v^{\nu}_j}_{\mrm{cl}}  
+        &= \arrequ{\sum_{n}p_n v^{(n)\mu}_i v^{(n)\nu}_j = \anglelr{\sigma_i^{\mu}\sigma^{\nu}_j} } \\
+        \anglelr{v^{\mu}_i v^{\nu}_j v^{\lambda}_k}_{\mrm{cl}} 
+        &= \arrequ{\sum_{n}p_n v^{(n)\mu}_i v^{(n)\nu}_j v^{(n)\lambda}_k = \anglelr{\sigma_i^{\mu}\sigma^{\nu}_j\sigma^{\lambda}_k} } \\
+        &\vdots
+    \end{aligned}
+\right.
+\end{equation}
+This relation implies that the spin correlations can be interpreted by a classical probability theory with a probability distribution $\lrg{p_k}$ and classical variables $\lrg{\bo{v}^{(k)}_i}$. Therefore, for a fully separable state, the correlation is not truly quantum. Chances are there is an equivalent classical interpretation that describes the same physical phenomena.
+
+% Suppose that the following operator, composed of $N$ Pauli strings, is a valid density matrix of a spin-1/2 system $\Lambda$, 
+% \begin{equation}\label{eq:string-expansion}
+%     \varrho 
+%     = 
+%     \frac{1}{2^{\abs{\Lambda}}}
+%     \lr{
+%     \mathds{1}_\Lambda
+%     +
+%     \sum_{n=1}^{N}\anglelr{\Sigma_n}\Sigma_{n}
+%     },
+% \end{equation}
+% where $\Sigma_{n}$ is a Pauli string operator whose support is a subsystem $\mrm{Sup}_n\subset\Lambda$, and each component is accompanied by a coefficient $\anglelr{\Sigma_n}$. If the density matrix of the above form is fully separable with respect to the micropartition, then conditions \eqref{eq:fsp-hierarch-general} can be written as
+% \[
+% \anglelr{\Sigma_n} = \sum_{k} p_k \prod_{i\in \mrm{Sup}_n} v_i^{(k)\mu_i(\Sigma_n)}
+% \]
+% For quantum spin liquids, we have a general constraint due to the absence of local order parameters
+% \[
+% \sum_{k} p_k v^{(k)\mu_i}_i = 0
+% \]
+
+
+
+\begin{definition}[Weak Biseparability~\cite{Jungnitsch-Moroder-Guhne_2011, Bertlmann-Friis_modern-quantum-theory}]\label{def:bisep}
+    A state $\varrho$ is called \textbf{\textit{weakly biseparable}} if it can be expressed as a mixture of separable states defined by Def.~\ref{def:sep}
+    \begin{equation}\label{eq:bisep-state}
+        \varrho = \sum_{A \subset \Lambda}p_{A} \varrho^{\mrm{sep}}_{A|\overline{A}}
+    \end{equation}
+    where $\lrg{p_A}$ is a probability distribution.
+\end{definition}
+
+\begin{definition}[Strong Biseparability]\label{def:bisep-2}
+    A state $\varrho$ is called \textbf{\textit{strongly biseparable}} if it can be expressed as a mixture of \textbf{biseparable pure states}
+    \begin{equation}\label{eq:bisep-state-2}
+        \varrho = \sum_{A \subset \Lambda}p_{A} \ket{\psi}_A\bra{\psi}_A \otimes\ket{\phi}_{\overline{A}}\bra{\phi}_{\overline{A}}
+    \end{equation}
+    where $\lrg{p_A}$ is a probability distribution. 
+\end{definition}
+
+Compared to Def.~\ref{def:bisep}, Def.~\ref{def:bisep-2} covers a narrower range since separable states $\varrho^{(\mrm{sep})}_{A|\overline{A}}$ in Eq.~\eqref{eq:bisep-state} are not required to be pure. Later, we will see that genuine multipartite negativity, as a monotone of multipartite entanglement, vanishes if a state is biseparable defined by Def.~\ref{def:bisep}. In other words, \textbf{the condition required by Def.~\ref{def:bisep-2} is too strong}. The range of states that are not genuinely multipartite entangled is wider than the range restricted by Def.~\ref{def:bisep-2}. 
+
+At first glance, \textbf{Ref.~\cite{Guhne-Toth_2009} and Ref.~\cite{Lyu-Chandorkar-Kapoor-Takei-Sorensen-Witczak-Krempa_2026} seems to adopt Def.~\ref{def:bisep-2} instead of Def.~\ref{def:bisep}, but it turns out not}. Looking carefully into Eq.~(46) of Ref.~\cite{Guhne-Toth_2009} and the Method section of Ref.~\cite{Lyu-Chandorkar-Kapoor-Takei-Sorensen-Witczak-Krempa_2026}, one will find that the definition of a biseparable state is
+\begin{equation}\label{eq:equiv-bisep}
+    \varrho = \sum_{k}p_k \ket{\psi^{\mrm{bsp}}_k}\bra{\psi^{\mrm{bsp}}_{k}}
+\end{equation}
+where each $\ket{\psi^{\mrm{bsp}}_k} = \ket{\varphi^{(A)}} \ket{\varphi^{(\overline{A})}}$ is biseparable with respect to some subsystem $A$, and $\lrg{p_k}$ is a probability distribution. There may be more than one state $\psi^{\mrm{bsp}}_k$ labeled by $k$ that is biseparable with respect to the partition $A|\overline{A}$. Therefore, we can sort them according to their way of dividing the system and collect the states that bipartition the system with respect to the partition $A|\overline{A}$ into a set $\mathscr{D}(A)$. In this way, the summation can be rewritten as 
+\[
+\sum_{k}p_k \ket{\psi^{\mrm{bsp}}_k}\bra{\psi^{\mrm{bsp}}_{k}}
+=
+\sum_{A\subset\Lambda}
+\underbrace{\lr{\sum_{k'\in \mathscr{D}(A)} p_{k'}}}_{p_{A}}
+\underbrace{
+\sum_{k\in D(A)} 
+\frac{p_{k}}{\sum_{k'\in \mathscr{D}(A)} p_{k'}}
+\ket{\varphi^{(A)}_k}
+\bra{\varphi^{(A)}_k}
+\otimes
+\ket{\varphi^{(\overline{A})}_k}
+\bra{\varphi^{(\overline{A})}_k}
+}_{\varrho^{\mrm{sep}}_{A|\overline{A}}} = \text{Eq.~\eqref{eq:bisep-state}}
+\]
+Based on this argument, we conclude that \textbf{\textit{Eq.~\eqref{eq:equiv-bisep} is an equivalent expression to Def.~\ref{def:bisep}}}. \textbf{\textit{According to the present literature, Def.~\ref{def:bisep} is the standard definition for biseparability. Thus, whenever we call a biseparable state in the following sections, the definition is always Def.~\ref{def:bisep}.}} 
+
+% \begin{lemma}\label{lemma:special-sep}
+%     Suppose a system $\Lambda$ can be divided into $n$ parties $\Lambda \to A_1|A_2|\cdots|A_n$, such a partition is denoted by $\mathcal{D}_n$, and there exists a series of density matrices $\lrg{\rho^{(A_1)}_k, \rho^{(A_2)}_k,\cdots,\rho^{(A_n)}_k}$ and a probability distribution $\lrg{p_k}$ such that the following convex mixture
+%     \begin{equation}\label{eq:special-sep}
+%         \varrho = \sum_{k} p_k \bigotimes_{A\in\mathcal{D}_n}\rho^{(A)}_k 
+%     \end{equation}
+%     is also a density matrix, then $\varrho$ defined in the above equation is \textit{biseparable}.
+% \end{lemma}
+% \begin{proof}
+%     The proof is trivial since each component $\bigotimes_{A\in\mathcal{D}_n}\rho^{(A)}_k$ in Eq.~\eqref{eq:special-sep} is separable. 
+% \end{proof}
+
+\begin{lemma}\label{lemma:special-sep}
+    A fully separable state defined by Def.~\ref{def:fsp} is separable with respect to any bipartition $A|\overline{A}$, hence is biseparable.
+\end{lemma}
+\begin{proof}
+    The proof is trivial since each component $\rho^{(A_1)}_{k} \otimes \rho^{(A_2)}_{k} \otimes \cdots \otimes \rho^{(A_n)}_{k}$ in Eq.~\eqref{eq:fsp-def} is separable. 
+\end{proof}
+
+\begin{definition}[Genuine Multipartite Entanglement~\cite{Bertlmann-Friis_modern-quantum-theory}]\label{def:GME}
+    A state is \textbf{\textit{genuinely multipartite entangled}} if it is \textbf{not biseparable}. %Note that the definition of \textit{biseparable} adopted here is based on Def.~\ref{def:bisep}.
+\end{definition}
+
+% \begin{definition}[Positive Partial Transpose (PPT) State]
+%     A state $\varrho$ is called a \textbf{\textit{positive partial transpose} (PPT)} state if its partial transpose $\varrho^{T_A}$ with respect to a subregion $A$ has no negative eigenvalue~\cite{Hofmann-Moroder-Guhne_2014, Peres_1996}.
+% \end{definition}
+
+
+Recently, Ref.~\cite{Lyu-Chandorkar-Kapoor-Takei-Sorensen-Witczak-Krempa_2026} introduces a concept of \textbf{\textit{entanglement frustration}} in \textbf{quantum spin liquid} phases, which states that genuine multipartite entanglement can be found only in \textbf{\textit{loopy}} regions that contain closed loops, contrasting the cases in \textbf{\textit{non-loopy regions}}, where genuine multipartite entanglement is significantly suppressed, which may be understood that the entanglement is \textit{frastrated} by the quantum fluctuation. To describe this phenomenon, the authors of Ref.~\cite{Lyu-Chandorkar-Kapoor-Takei-Sorensen-Witczak-Krempa_2026} adopt \textbf{\textit{genuin multipartite negativity}} to quantitatively measure the multipartite entanglement.
+
+\begin{definition}[Negativity]\label{def:negativity}
+    For bipartite entanglement, the \textbf{\textit{negativity}} of a state $\rho$ is defined as~\cite{Zyczkowski-Horodecki-Sanpera-Lewenstein_1998, Vidal-Werner_2002, Plenio_2005}
+    \[
+    N_A(\varrho) \equiv \frac{\norm{\varrho^{T_A}}_1 - 1}{2}
+    \]
+    where $\norm{A}_1 \equiv \tr \lr{\sqrt{A^\dagger A}}$ is the trace form of a matrix. 
+\end{definition}
+
+\begin{lemma}\label{lemma:neg-compute}
+    The negativity of a state is always positive, and the value is equal to the sum of the absolute value of negative eigenvalues of its partial transpose.
+\end{lemma}
+\begin{proof}
+    First, separate the eigenvalues of $\varrho^{T_A}$ into $R_{+} \cup R_{-}$, where $R_{+}$ contains only positive eigenvalues and $R_{-}$ contains only non-positive ones. By definition, the negativity can be expressed in terms of the eigenvalues of $\varrho^{T_A}$
+    \[
+    N_A(\varrho) = \frac{1}{2}\lr{\sum_{r \in R_+\cup R_-}\sqrt{r^2} - 1} = \frac{1}{2}\lr{\sum_{r_+\in R_+} r_+ - \sum_{r_-\in R_-} r_- - 1 } = \sum_{r_- \in R_-} \abs{r_-} \geq 0
+    \]
+    where we have used the facts that a state traces to one and a partial transpose is a trace-preserving operation.
+\end{proof}
+
+\begin{definition}
+    A \textbf{\textit{minimum negativity}} is the smallest possible negativity among all possible bipartitions of the system $\Lambda \to A|\overline{A}$
+    \[
+    N^{\mrm{min}}(\varrho) \equiv \min_{A \subset \Lambda} N_A(\varrho)
+    \]
+    Such a quantity does not depend on the partition. If the Hilbert space $\mathcal{H}$ is restricted in such a way that it can only be separated into \textbf{\textit{n} local subspaces (parties)} $\mathcal{H} = \bigotimes_{k=1}^{n}\mathcal{H}_k$, then there are $2^{n-1} - 1$ different ways to bipartition the system. If such a constraint is provided, then the subregion $A$ is required to be a composition of the given elementary regions. In this case, the minimum negativity is specifically called an \textbf{\textit{n-party minimum negativity}}, denoted by $\boldsymbol{N^{\mrm{min}}_n(\varrho)}$. 
+\end{definition}
+
+The minimum negativity encodes information about the genuine multipartite entanglement, as it searches over all possible system separations. However, it is not adequate as a monotone that quantifies the GME since $N^{\mrm{min}}(\varrho) > 0$ does not guarantee GME. To achieve this purpose, the authors of \cite{Jungnitsch-Moroder-Guhne_2011} and \cite{Lyu-Chandorkar-Kapoor-Takei-Sorensen-Witczak-Krempa_2026} came up with the following quantity that modifies the previous definition.
+
+\begin{lemma}\label{lemma:sep-zero-neg}
+    A separable state has zero minimum negativity.
+\end{lemma}
+\begin{proof}
+    According to Def.~\ref{def:sep}, if a state $\varrho$ is separable, then there exists at least a bipartition $\Lambda \to A|\overline{A}$ such that $\varrho$ can be expressed in the form of Eq.~\eqref{eq:sep-def}. Take such a bipartition to compute the negativity $N_A(\varrho)$, we obtain
+    \[
+    N_A(\varrho) = \frac{1}{2}
+    \lr{
+        \norm{
+            \sum_{n} p_n 
+            \lr{\rho^{(A)}_n}^{T_A}
+            \otimes 
+            \rho^{(\overline{A})}_n
+        }_1 
+        - 
+        1
+    }
+    \]
+    Because $\rho^{(A)}_n$ is a density matrix, its transpose is still a density matrix $    \lr{\rho^{(A)}_n}^{T_A}
+    =
+    \rho^{(A)*}_n$. With this property, the density matrix after the partial transpose is still a valid density matrix satisfying $\Tr\lr{\varrho^{T_A}} = 1$ and with all the eigenvalues non-negative. According to Lemma~\ref{lemma:neg-compute}, the resulting negativity is zero. Because negativity is always non-negative, this result implies that $  N_A(\varrho)  $ reaches its minimum value when considering the bipartition $A|\overline{A}$.
+\end{proof}
+
+\begin{definition}[Genuine Multipartite Negativity (\textbf{GMN})~\cite{Lyu-Chandorkar-Kapoor-Takei-Sorensen-Witczak-Krempa_2026}]\label{def:GMN_1}
+    Denote by $\mathcal{DC} \equiv \lrg{\lrg{\rho_k}}$ the set of \textit{decomposition} $\lrg{\rho_k}$ of the state $\varrho$, where each decomposition can expand the density matrix as $\varrho = \sum_{k}p_k\rho_k$ with $\lrg{p_k}$ a probability distribution, then the \textbf{\textit{genuin multipartite negativity} (GMN)} of a state $\varrho$, denoted by $\mathcal{N}(\varrho)$, is defined as 
+    \begin{equation}\label{eq:GMN}
+        \mathcal{N}(\varrho) \equiv \min_{\lrg{\rho_k} \in \mathcal{DC}} \sum_{k}p_k N^{\mrm{min}}(\rho_k)
+    \end{equation}
+    A \textbf{\textit{n-party genuine multipartite negativity}}, denoted by $\boldsymbol{\mathcal{N}_n(\varrho)}$, is defined in the same way as Eq.~\eqref{eq:GMN}, with each $N^{\mrm{min}}(\rho_k)$ being replaced with the $n$-party genuine multipartite negativity $N^{\mrm{min}}_n(\rho_k)$.
+\end{definition}
+
+\begin{lemma}\label{lemma:bisep-zero-GMN}
+    A biseparable state has zero GMN. Note that the definition of biseparability adopted here is based on Def.~\ref{def:bisep}.
+\end{lemma}
+\begin{proof}
+    If a state $\varrho$ is biseparable, then it can be expressed in the form given by Eq.~\ref{eq:bisep-state}. Evaluating the mixture of the negativity of the separable components in Eq.~\eqref{eq:bisep-state} 
+    \[
+    \sum_{k}p_k N^{\mrm{min}} \lr{\rho^{(\mrm{sep})}_{A_k|\overline{A_k}}}
+    =
+    0
+    \]
+    gives zero because, according to Lemma~\ref{lemma:sep-zero-neg}, the minimum negativity of a separable state is zero. Because the lower limit of the negativity is zero, the previous observation implies that the biseparable decomposition Eq.~\eqref{eq:bisep-state} gives the minimum in Eq.~\eqref{eq:GMN} directly. 
+\end{proof}
+
+\begin{theorem}[GMN as a Monotone]
+    A state is genuinely multipartite entangled if its GMN is finite.
+\end{theorem}
+\begin{proof}
+    Lemma.~\ref{lemma:bisep-zero-GMN} implies that a state having a finite GMN must not be biseparable. According to Def.~\ref{def:GME}, a genuinely multipartite state is a state that is not biseparable. Combining these two facts proves this corollary.
+\end{proof}
+
+The above definition can be found in Ref.~\cite{Lyu-Chandorkar-Kapoor-Takei-Sorensen-Witczak-Krempa_2026}. The searching of the separation $\lrg{\rho_k}$ that minimizes the functional $\sum_{k}p_k N^{\mrm{min}}(\rho_k)$ can be implemented using \textbf{semidefinite programming} introduced in Ref.~\cite{Jungnitsch-Moroder-Guhne_2011, Hofmann-Moroder-Guhne_2014}.
+
+\begin{definition}[Fully Decomposable Witness]
+    A \textit{entanglement witness} is \textit{fully decomposable} if $\forall A \subset \Lambda$, there exist \textbf{positive semidefinite}~\cite{Lewenstein-Kraus-Cirac-Horodecki_2000} operators $P$ and $Q$ such that 
+    \[
+    W = P + Q^{T_A}
+    \]
+    where $T_A$ stands for the partial transpose with respect to $A$. Ref.~\cite{Lyu-Chandorkar-Kapoor-Takei-Sorensen-Witczak-Krempa_2026} adds one more constraint to the operator $Q$ that $Q \leq \mathds{1}$.
+\end{definition}
+The definition of fully decomposable witnesses can be used to reformulate the genuine multipartite negativity that can be computed numerically more easily.   
+\begin{definition}[Genuine Multipartite Nagativeity~\cite{Jungnitsch-Moroder-Guhne_2011, Hofmann-Moroder-Guhne_2014}]\label{def:GMN_2}
+    Given $\mathfrak{W}$ the set of all decomposable witnesses, the genuine multipartite entanglement of a state $\varrho$ is defined as
+    \[
+    \mathcal{N}(\varrho) \equiv -\min_{W \in \mathfrak{W}}\Tr\lr{\varrho W}
+    \]
+    Moreover, Ref.~\cite{Lyu-Chandorkar-Kapoor-Takei-Sorensen-Witczak-Krempa_2026} further shows that the set $\mathfrak{W}$ can be reduced to a set that only contains the partial transpose, $\mathfrak{W} = \lrg{Q_A^{T_A} \; \forall A\;:\; 0 \leq Q_A \leq \mathds{1}}$ of semidefinite operators~\cite{Lewenstein-Kraus-Cirac-Horodecki_2000}.
+\end{definition}
+
+\begin{theorem}
+    Definitions \ref{def:GMN_1} and \ref{def:GMN_2} are equivalent.
+\end{theorem}
+\begin{proof}
+    We start by discussing an expression equivalent to the minimum negativity defined in Def.~\ref{def:negativity}. First, decompose the partial transpose of the density matrix $\varrho^{T_A} = \mathcal{O}_+ + \mathcal{O}_-$ into a semidefinite $\mathcal{O}_+ \geq 0$ and a negative part $\mathcal{O}_- < 0$. By definition, the negativity $N(\varrho)$ is equal to the absolute value of the trace of the negative part $\abs{\Tr\lr{\mathcal{O}_-}} = -\Tr\lr{\mathcal{O}_-}$. Suppose an operator $0 \leq Q \leq \mathds{1}$ is semidefinite, then the composition $\mathcal{O}_+ Q$ is always semidefinite, while $\mathcal{O}_-Q$ is always negative, rendering the following expression of the trace
+    \[
+    -\Tr\lr{\varrho^{T_A} Q} 
+    = 
+    -\Tr\lr{\mathcal{O}_+ Q} 
+    - 
+    \Tr\lr{\mathcal{O}_- Q}
+    =
+    -\abs{\Tr\lr{\mathcal{O}_+ Q}}
+    +
+    \abs{\Tr\lr{\mathcal{O}_- Q}}
+    \]
+
+    \[
+    - \min_{0\leq Q \leq\mathds{1}} \Tr\lr{\varrho^{T_A} Q}
+    =
+    - \min_{0\leq Q \leq\mathds{1}} \abs{\Tr\lr{\mathcal{O}_+ Q}}
+    +
+    \max_{0\leq Q \leq\mathds{1}} \abs{\Tr\lr{\mathcal{O}_- Q}}
+    \]
+
+    \[
+    \abs{\Tr\lr{\mathcal{O}_- Q}} 
+    \leq 
+    \abs{\Tr\lr{\mathcal{O}_-^\dagger\mathcal{O}_-}}^{1/2} 
+    \abs{\Tr \lr{Q^\dagger Q}}^{1/2}
+    \]
+    Because both $(-\mathcal{O}_-)$ and $Q$ are positive semidefinite, we have
+    \[
+    \abs{\Tr\lr{\mathcal{O}_-^\dagger\mathcal{O}_-}}^{1/2}  \abs{\Tr \lr{Q^\dagger Q}}^{1/2}
+    \leq
+    \abs{\Tr \mathcal{O_-}} \abs{\Tr Q}
+    \]
+    Together, we obtain
+    \[
+    \max_{0\leq Q \leq\mathds{1}} \abs{\Tr\lr{\mathcal{O}_- Q}}
+    =
+    \abs{\Tr\mathcal{O}_-} \max_{0\leq Q \leq\mathds{1}} \abs{\Tr Q}
+    =
+    \abs{\Tr\mathcal{O}_-}
+    =
+    N(\varrho)
+    \]
+
+    \[
+    -\min_{-\leq Q\leq\mathds{1}}\Tr\lr{\varrho^{T_A} Q} = -\min_{-\leq Q\leq\mathds{1}}\Tr\lr{\varrho Q^{T_A}} = N(\varrho)
+    \]
+    \alert{continue}
+    
+    \begin{align*}
+        \mathcal{L}(\lrg{\rho_k}, W) &= \sum_k p_k N^{\min}(\rho_k) + \mrm{Tr}
+        \lr{
+        W \underbrace{\lr{\rho - \sum_k p_k \rho_k}}_{\text{constraint}} 
+        } \\
+        &= \mrm{Tr}\lr{W\rho} + \sum_k p_k \lr{N^{\min}(\rho_k) - \mrm{Tr}\lr{W\rho_k}}
+    \end{align*}
+    Because $p_k\geq 0 \forall k$, the dual problem requires
+    \[
+    N^{\min}(\rho_k) - \mrm{Tr}\lr{W\rho_k} \geq 0
+    \]
+    \alert{continue}
+\end{proof}
+

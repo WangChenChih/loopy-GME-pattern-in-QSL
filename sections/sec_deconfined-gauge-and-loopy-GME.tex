@@ -1,0 +1,427 @@
+\section{Deconfined Gauge and Loopy Entanglement Pattern}
+
+\[
+\rho
+=
+\frac{1}{2^{\abs{A} + \abs{B}}} \sum_{\mathfrak{D}\in A\cup B}  \anglelr{\mathsf{S}_\mathfrak{D}}\mathsf{S}_\mathfrak{D}
+\]
+where $\mathsf{S}$ is an element of the Pauli group.
+\[
+\rho_A\otimes\rho_B = 
+\lr{
+\frac{1}{2^{\abs{A}}}
+\sum_{\mathfrak{D}\subset A}  \anglelr{\mathsf{S}_\mathfrak{D}}\mathsf{S}_\mathfrak{D}
+}
+\lr{
+\frac{1}{2^{\abs{B}}}
+\sum_{\mathfrak{D}\subset B}  \anglelr{\mathsf{S}_\mathfrak{D}}\mathsf{S}_\mathfrak{D}
+}
+=
+\frac{1}{2^{\abs{A}+\abs{B}}}
+\sum_{\mathfrak{D}\subset A}
+\sum_{\mathfrak{D}'\subset B}
+\anglelr{\mathsf{S}_\mathfrak{D}}
+\anglelr{\mathsf{S}_{\mathfrak{D}'}} \mathsf{S}_{\mathfrak{D}\cup\mathfrak{D}'}
+\]
+\begin{align}\label{eq:corr-op}
+    \mathcal{Q}_{\mrm{corr}}
+    &:=
+    \frac{1}{2^{\abs{A}+\abs{B}}}
+    \sum_{\mathfrak{D}\subset A}
+    \sum_{\mathfrak{D}'\subset B}
+    \lr{
+    \anglelr{\mathsf{S_{\mathfrak{D}} \mathsf{S}_{\mathfrak{D}'}}} 
+    -
+    \anglelr{\mathsf{S}_{\mathfrak{D}}} \anglelr{\mathsf{S}_{\mathfrak{D}'}}
+    }
+    \mathsf{S}_{\mathfrak{D}}\otimes \mathsf{S}_{\mathfrak{D}'} \nonumber\\
+    &\equiv
+    \frac{1}{2^{\abs{A} + \abs{B}}}
+    \sum_{\mathfrak{D}\subset A}
+    \sum_{\mathfrak{D}'\subset B}
+    \mrm{Cor}(\mathfrak{D},\mathfrak{D}') \mathsf{S}_{\mathfrak{D}}\otimes \mathsf{S}_{\mathfrak{D}'}
+\end{align}
+\begin{equation}
+    \rho = \rho_A\otimes\rho_B + \mathcal{Q}_{\mrm{corr}}
+\end{equation}
+The correlation $\mathcal{Q}_{\mrm{corr}}$ determines the entanglement. If the supports of the two Pauli strings are spatially distant, then the two string operators will be nearly decoupled $\anglelr{\mathsf{S}_1\mathsf{S}_2} \approx \anglelr{\mathsf{S}_1}\anglelr{\mathsf{S}_2}$, and so the correlation vanishes. This argument implies that the correlation operator $\mathcal{Q}_{\mrm{corr}}$ is dominated by pairs of Pauli strings from the distinct subregions that are close to each other. In other words, \textbf{the entanglement is governed by the correlations among spins near the boundary of the partition}, which is the origin of the area-law scaling of the entanglement. This physical picture also predicts the condition for the \textbf{topological entanglement}, which arises from a non-local correlation, such as the Wilson loop. This kind of operator is non-vanishing even if the support spans a relatively large region, especially when the support forms a \textbf{closed loop}. 
+
+Suppose the correlation operator is proportional to a single Pauli string
+\begin{equation}
+    \rho = \rho_1\otimes\rho_2 + c\mathsf{S}
+\end{equation}
+The density matrix must satisfy
+\[
+\Tr\rho = 1,\; \rho >0,\; \rho^\dagger = \rho
+\]
+Hermiticity restricts $c\in\mathbb{R}$. Positive-semidefiniteness provides the constraint
+\[ c\lambda(\mathsf{S}) \geq -\min \lambda(\rho_1\otimes\rho_2)
+\]
+which is equivalent to
+\[
+\abs{c} \leq \lambda_{\mrm{min}}(\rho_1) \lambda_{\mrm{min}}(\rho_2)
+\]
+If $\rho$ is separable with respect to $1|2$, then $\rho^{T_1} \geq 0$, which means that $c$ must satisfy the same constraint
+\[
+\abs{c} \leq \lambda_{\mrm{min}}(\rho_1^{T_1}) \lambda_{\mrm{min}}(\rho_2)
+=
+\lambda_{\mrm{min}}(\rho_1) \lambda_{\mrm{min}}(\rho_2)
+\]
+The new state $\rho$ is then genuinely entangled if the coefficient $c$ representing the correlation exceeds the limit. This implies an intuitive physical picture: The reduced density matrices of the subregions set an upper bound on the expectation value of string operators supported on the entire region beyond which the overall state must be genuinely entangled. 
+
+\textbf{\alert{However, the negativity does not provide a new condition because it is completely equivalent to the positivity condition $\rho > 0$. If the resulting state $\rho$ is a valid density matrix, then its partial trace $\rho^{T_1}$ is automatically positive semidefinite. }}
+
+\[
+\rho_{\de\Gamma}
+=
+\frac{1}{2^{\abs{\de\Gamma}}} \lr{
+\sum_{\mathsf{S} \in {\de\Gamma}_L} \anglelr{\mathsf{S}} \mathsf{S}
+}
+\otimes
+\lr{
+\sum_{\mathsf{S} \in {\de\Gamma}_R} \anglelr{\mathsf{S}} \mathsf{S}
+}
++
+\anglelr{W_{\de\Gamma}}W_{\de\Gamma} + \text{others}
+\]
+
+\[
+\anglelr{W_{\de\Gamma}}
+\sim
+\left\{
+\begin{array}{lcl}
+      e^{-\alpha\abs{\de\Gamma}} & ; & \text{Perimeter law (Deconfined)} \\
+      e^{-\alpha\abs{\Gamma}} & ; & \text{Area law (Confined)}
+\end{array}
+\right.
+\]
+
+\[
+e^{-\alpha \abs{\de\Gamma}} \gg e^{-\alpha \abs{\Gamma}}
+\]
+Therefore, we conclude that \textbf{a deconfined phase is more likely to violate the limit and make the final density matrix $\rho_{\de\Gamma}$ genuinely entangled.} In the meantime, a deconfined gauge field is an indicator of the existence of fractionalized excitations in a quantum spin system, which is a characteristic feature of a quantum spin liquid. In other words, \textbf{the reduced density matrix of a quantum spin liquid state in a loopy region is more likely to be genuinely entangled}.
+
+\[
+\rho_{\de\Gamma}
+=
+\bigotimes_{n=1}^{N}
+\rho_n
++
+\anglelr{W_{\de\Gamma}}W_{\de\Gamma} + \text{others}
+\]
+where each subsystem reduced density matrix is
+\[
+\rho_n \equiv \frac{1}{2^{\abs{\de\Gamma_n}}} \sum_{\mathsf{S}\in\de\Gamma_n} \anglelr{\mathsf{S}}\mathsf{S}
+\]
+Let $\chi \sim \abs{\anglelr{\bog{\sigma}_i\cdot\bog{\sigma}_j}}$ be the magnitude of the spin correlation, then 
+\[
+\lambda_{\mrm{min}}\lr{\rho_n} \sim \frac{1}{2^{\abs{\de\Gamma}/N}}\lr{1 - \frac{\abs{\de\Gamma}}{N}\chi}
+\]
+If the final state $\rho_{\de\Gamma}$ is not biseparable with respect to this $N$-partition, the condition would be
+\[
+\anglelr{W_{\de\Gamma}}
+\leq
+\prod_{n=1}^{N}\lambda_{\mrm{min}}(\rho_n) \sim \frac{1}{2^{\abs{\de\Gamma}}}\lr{1- \frac{\abs{\de\Gamma}}{N}\chi}^N
+=
+e^{-\gamma \abs{\de\Gamma}}
+\]
+where
+\[
+\gamma \equiv \ln 2 - \frac{N}{\abs{\de\Gamma}}\ln\lr{1 - \frac{\abs{\de\Gamma}}{N}\chi} \approx \ln2 - \ln\lr{1 - \chi} = \ln\lr{\frac{2}{1 - \chi}}
+\]
+
+The Kitaev model is an extreme case whose 1-form Wilson symmetry is exact, so the expectation value of the Wilson loop operator is exactly unity. In this case, the smallest eigenvalue of the reduced density matrix is zero, meaning that the effective dimension of the entanglement spectrum is reduced by the 1-form symmetry projector $\lr{\mathds{1} + W_{\de\Gamma}}/2$. 
+
+Before the two arcs $\de\Gamma_L$ and $\de\Gamma_R$ get connected to form the thin annulus $\de\Gamma$, each arc contains no loop. After being connected, the resulting density matrix becomes
+\[
+\rho = 
+\lr{\frac{\mathds{1} + W_{\de\Gamma}}{2}}
+\lr{
+2\rho_L\otimes\rho_R
++
+\text{others}
+}
+\]
+The partial transport with respect to the left arc is
+\[
+\rho^{T_L}
+=
+\lr{\frac{\mathds{1} + W_{\de\Gamma}^{T_L}}{2}}
+\lr{
+2\rho_L^T\otimes\rho_R
++
+\text{others}^{T_L}
+}
+\]
+where we have utilized the property of Pauli strings that $\mathsf{S}^T = \lr{\mathsf{S}^\dagger}^* = \mathsf{S}^* \propto \mathsf{S}$ up to a sign. After taking the partial transpose, the loop projector remains a loop projector, so it does not affect the spectrum of $\rho^{T_L}$. This observation implies that \textbf{the previous intuition is not accurate}. In the Kitaev model, it is actually the operators spanning the two arcs that contribute to the negativity of the reduced density matrix of the resulting annulus.
+
+\alert{However, we need to be careful about several subtleties of the above arguments.} In the above calculation, I trivially stated that $\lr{W\Sigma}^{T_L} = W^{T_L}\Sigma^{T_L}$, but this in general not true. If we separate the string and plaquette operators into substrings on the two sides of the bipartition, then 
+\[
+W\Sigma = \lr{W_L\Sigma_L}\otimes\lr{W_R\Sigma_R}
+\]
+The partial transpose with respect to the left-hand side is 
+\[
+\lr{W\Sigma}^{T_L} = \lr{\Sigma_L^T W_L^T} \otimes \lr{W_R\Sigma_R}
+\]
+\textbf{The above result is equal to $W^{T_L}\Sigma^{T_L}$ only when $[\Sigma_L, W_L] = 0$, but this identity is not guaranteed}, although $[W,\Sigma] = 0$.
+\[
+\rho = 
+C\lr{\mathds{1} + W} \sum_{[\mathfrak{D}]}\mathfrak{C}_\mathfrak{D} \Sigma_\mathfrak{D}
+\]
+
+\[
+\rho^{T_L}
+=
+C
+\lr{\mathds{1} + W^{T_L}} \sum_{[\mathfrak{D}] \in T_+}\mathfrak{C}_\mathfrak{D} \Sigma_\mathfrak{D}^{T_L}
++
+C
+\lr{\mathds{1} - W^{T_L}} \sum_{[\mathfrak{D}] \in T_-} \mathfrak{C}_\mathfrak{D} \Sigma_\mathfrak{D}^{T_L}
+\]
+
+\[
+\de\Gamma_L, \de\Gamma_R \subset T_+ ,\qquad T_- = \lrg{\text{crossing terms (odd number of strings)}}
+\]
+
+\[
+\Sigma_{\mathfrak{D}}^T
+=
+\lr{
+\prod_{\anglelr{ij}\in\mathfrak{D}}
+\dimer{i}{j}
+}^*
+=\Sigma_{\mathfrak{D}}
+\]
+
+% \[
+% \rho^{T_L}
+% =
+% C
+% \lr{\mathds{1} + W^{T_L}} \sum_{[\mathfrak{D}] \in T_+}\mathfrak{C}_\mathfrak{D} \Sigma_\mathfrak{D}
+% +
+% C
+% \lr{\mathds{1} - W^{T_L}} \sum_{[\mathfrak{D}] \in T_-} \mathfrak{C}_\mathfrak{D} \Sigma_\mathfrak{D}^{T_L}
+% \]
+
+Consider two concentric annuli
+\[
+\rho \approx \rho_1\otimes\rho_2 + \frac{1}{2^{\abs{\de\Gamma_1\cup\de\Gamma_2}}} \sum_{n}\anglelr{\mathsf{S}_n}\mathsf{S}_n
+\]
+Each $\mathsf{S}_n$ satisfying $[\mathsf{S}_n,\mathsf{S}_m]\approx 0$ is a spin dimer operator that crosses the boundary between the outer and inner annuli. If the state $\rho$ is separable with respect to this bipartition, then the condition is
+\[
+\frac{1}{2^{\abs{\de\Gamma_1\cup\de\Gamma_2}}} \sum_{n}\abs{\anglelr{\mathsf{S}_n}} \sim 
+\frac{1}{2^{2\abs{\de\Gamma}}} \abs{\de\Gamma}\chi \leq \lambda_{\mrm{min}}(\rho_1^{T_1}) \lambda_{\mrm{min}}(\rho_2) = \lambda_{\mrm{min}}(\rho_1) \lambda_{\mrm{min}}(\rho_2)
+\]
+where we have assumed that the two thin annuli are approximately identical in length $\abs{\de\Gamma_1} \approx \abs{\de\Gamma_2} \approx \abs{\de\Gamma}$. For a thin annulus, the smallest eigenvalue of the reduced density matrix can approximately be written as (treat the system as an assembly of isolated spin dimers)
+\[
+\lambda_{\mrm{min}}(\rho_1) 
+\approx 
+\lambda_{\min}(\rho_2) 
+\sim 
+\frac{1}{2^{\abs{\de\Gamma}}} \lr{1 -  \chi}^{\abs{\de\Gamma}} 
+\]
+Together, we obtain an approximate condition for the state to be separable 
+\[
+\abs{\de\Gamma}\chi \leq \lr{1 - \chi}^{2\abs{\de\Gamma}} \approx 0
+\]
+This condition is almost impossible to satisfy unless the two annuli are uncorrelated $\chi \approx 0$, which implies that \textbf{the two connected concentric thin annuli are likely genuinely entangled}.
+
+In summary, no matter how entangled the elementary regions are, \textbf{the reduced density matrix of a quantum spin liquid state is very likely to be genuinely multipartite entangled if the total region contains loops}.
+
+\noindent\rule{\textwidth}{0.2pt}
+
+If $\mathcal{O}\in\mathfrak{W}$
+\[
+\abs{\Tr(\mathsf{S} \mathcal{O})} 
+\leq 
+\sqrt{\Tr(\mathsf{S}^2)\Tr(\mathcal{O}^2)}
+=
+2^{N/2}\sqrt{\Tr(\mathcal{O}^2)}
+\leq 
+2^{N/2}\sqrt{\Tr\mathds{1}} = 2^{N}
+\]
+
+\[
+-1 \leq \frac{1}{2^N}\Tr(\mathsf{S} \mathcal{O}) \leq 1
+\]
+
+\begin{align*}
+    \rho_{\de\Gamma}
+    &= \frac{1}{2^{\abs{{\de\Gamma}}}} \sum_{\mathsf{S} \in {\de\Gamma}} \anglelr{\mathsf{S}} \mathsf{S} \\
+    &\sim 
+    \frac{1}{2^{\abs{{\de\Gamma}}}}
+    \lrm{
+        \mathds{1}
+        +
+        \sum_{\mathsf{S} \in {\de\Gamma}_L} \anglelr{\mathsf{S}} \mathsf{S}
+        +
+        \sum_{\mathsf{S} \in {\de\Gamma}_R} \anglelr{\mathsf{S}} \mathsf{S}
+        +
+        e^{-\alpha \abs{{\de\Gamma}}} \hat{W}_{{\de\Gamma}}
+        \lr{
+            \sum_{\mathsf{S} \in {\de\Gamma}_L} \anglelr{\mathsf{S}}^{-1} \mathsf{S}
+            +
+            \sum_{\mathsf{S} \in {\de\Gamma}_R} \anglelr{\mathsf{S}}^{-1} \mathsf{S}
+        }
+    }
+\end{align*}
+
+\[
+\mathds{1}
++
+\sum_{\mathsf{S} \in {\de\Gamma}_L} \anglelr{\mathsf{S}} \mathsf{S}
++
+\sum_{\mathsf{S} \in {\de\Gamma}_R} \anglelr{\mathsf{S}} \mathsf{S}
+=
+\lr{
+\mathds{1}_{\de\Gamma_L}
++
+\sum_{\mathsf{S} \in {\de\Gamma}_L} \anglelr{\mathsf{S}} \mathsf{S}
+}
+\otimes
+\lr{
+\mathds{1}_{\de\Gamma_R}
++
+\sum_{\mathsf{S} \in {\de\Gamma}_R} \anglelr{\mathsf{S}} \mathsf{S}
+}
+\]
+is a separable state. Thus, there exists an operator in $\mathfrak{W}$ whose inner product with the combined state is zero. 
+
+\[
+\frac{1}{2^N} \sum_n c_n\Tr\lr{\mathsf{S}_n\mathcal{O}} \leq 
+\frac{1}{2^N} \sum_n \abs{c_n} \abs{\Tr\lr{\mathsf{S}_n\mathcal{O}} }
+\leq
+\sum_{n}\abs{c_n}
+\]
+
+\[
+\Tr\lrm{
+e^{-\alpha \abs{{\de\Gamma}}} \hat{W}_{{\de\Gamma}}
+        \lr{
+            \sum_{\mathsf{S} \in {\de\Gamma}_L} \anglelr{\mathsf{S}}^{-1} \mathsf{S}
+            +
+            \sum_{\mathsf{S} \in {\de\Gamma}_R} \anglelr{\mathsf{S}}^{-1} \mathsf{S}
+        }
+\mathcal{O}
+}
+\leq 
+2^{\abs{\de \Gamma}}
+e^{-\alpha \abs{\de \Gamma}}
+\lr{
+\sum_{\mathsf{S} \in {\de\Gamma}_L} \abs{\anglelr{\mathsf{S}}}^{-1}
++
+\sum_{\mathsf{S} \in {\de\Gamma}_R} \abs{\anglelr{\mathsf{S}}}^{-1}
+}
+\]
+
+\[
+\abs{
+\sum_n c_n \Tr\lr{\mathsf{S}_n\mathcal{O}}
+} 
+\leq 
+\sqrt{
+\sum_n c_n^2
+} 
+\sqrt{
+\sum_n
+\Tr^2\lr{\mathsf{S}_n\mathcal{O}}
+}
+\]
+
+Negativity $\Tr\lr{\rho_{\de\Gamma_L} \mathcal{O}} \leq 0$ implies
+\[
+\sum_{\mathsf{S}\in\de\Gamma_L} \anglelr{\mathsf{S}}\Tr\lr{\mathsf{S}\mathcal{O}} 
+\leq
+-\Tr\mathcal{O}
+\leq
+0 \;;\qquad \mathcal{O}\in\mathfrak{W}
+\]
+Assume that $\rho_{\de\Gamma_L}$ is biseparable, then there exists an operator $\mathcal{O}_{L}$ such that
+\[
+\sum_{\mathsf{S}\in\de\Gamma_L} \anglelr{\mathsf{S}}\Tr\lr{\mathsf{S}\mathcal{O}_L} 
+=
+-\Tr\mathcal{O}_L
+\]
+
+\noindent\rule{\textwidth}{0.2pt}
+
+\begin{align*}
+    \rho
+    &=
+    \frac{1}{2^{\abs{\mathcal{L}} - 1}}\lr{
+    \frac{\mathds{1} + \tilde{W}}{2}
+    }
+    \sum_{[\mathfrak{D}]\in \mathcal{L}} \mathfrak{C}_\mathfrak{D} \Sigma_\mathfrak{D} \\ 
+    &\propto
+    \bigoplus \rho^F_\mathcal{L}
+\end{align*}
+The spectrum of $\rho^F_\mathcal{L}$ is determined by the correlation matrix
+\[
+[\Gamma_\mathcal{L}]_{ij} = \frac{1}{2}\anglelr{c_ic_j}
+\]
+Because the region $\mathcal{L}$ is a closed loop with a periodic boundary condition, the correlation matrix $\Gamma_\mathcal{L}$ can be diagonalized in the momentum-basis representation
+\[
+[\Gamma_\mathcal{L}]_{i\mu,j\nu}
+\to 
+[\Gamma_\mathcal{L}]^{\mu\nu}_{\lr{i-j}}
+=
+\frac{1}{\sqrt{\abs{\mathcal{L}}}}
+\sum_{k} \tilde{\Gamma}_\mathcal{L}^{\mu\nu}(k) e^{ik\lr{i-j}}
+\]
+The spectrum is
+\[
+\tilde{\Gamma}_\mathcal{L}^{\mu\nu}(k)
+=
+\begin{pmatrix}
+    \tilde{\Gamma}_\mathcal{L}^{AA}(k) & \tilde{\Gamma}_\mathcal{L}^{AB}(k) \\
+    \tilde{\Gamma}_\mathcal{L}^{BA}(k) & \tilde{\Gamma}_\mathcal{L}^{BB}(k)
+\end{pmatrix}
+=
+\frac{1}{\sqrt{\abs{\mathcal{L}}}}
+\sum_{\delta} [\Gamma_\mathcal{L}]^{\mu\nu}_\delta e^{-ik\delta}
+\]
+Note that $\tilde{\Gamma}_\mathcal{L}^{AA}(k) = \tilde{\Gamma}_\mathcal{L}^{BB}(k) = 1$ if there's no magnetic field.
+
+\[
+\tilde{\Gamma}_\mathcal{L}^{BA}(k)
+=
+\frac{1}{\sqrt{\abs{\mathcal{L}}}}
+\sum_{\delta} [\Gamma_\mathcal{L}]^{BA}_\delta e^{-ik\delta}
+=
+\frac{1}{\sqrt{\abs{\mathcal{L}}}}
+\sum_{\delta} \lr{[\Gamma_\mathcal{L}]^{AB}_{-\delta}}^* e^{-ik\delta}
+=
+\lr{\tilde{\Gamma}_\mathcal{L}^{AB}(k)}^*
+\]
+\[
+\tilde{\Gamma}_\mathcal{L}^{AA}(k) = \tilde{\Gamma}_\mathcal{L}^{BB}(k) \equiv \Gamma_k
+\]
+Therefore,
+\[
+\tilde{\Gamma}_\mathcal{L}^{\mu\nu}(k)
+=
+\begin{pmatrix}
+    \Gamma_k & \Xi_k \\
+    \Xi_k^* & \Gamma_k
+\end{pmatrix}
+\to
+\begin{pmatrix}
+    \Gamma_k + \abs{\Xi_k} & 0 \\
+    0 & \Gamma_k - \abs{\Xi_k}
+\end{pmatrix}
+=
+\begin{pmatrix}
+    e^{\epsilon_k^{(+)}} & 0 \\
+    0 & e^{\epsilon_k^{(-)}}
+\end{pmatrix}
+\]
+and the elements in the entanglement spectrum are
+\[
+\lambda_{\lrg{\eta}}
+=
+\exp\lr{
+\sum_{k}
+\epsilon_k^{(\eta_k)}
+}
+\]
+
