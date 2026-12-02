@@ -16,7 +16,7 @@ Based on their observation, we would like to ask two questions:
     \item For what reason do loops matter? 
 \end{enumerate}
 
-We partly answer the above questions layer by layer in the following sections. In Sec.~\ref{sec:a-single-loop-is-separable}, we show that a region containing only a single loop without any local correlation is not genuinely multipartite entangled. This observation implies two possibilities: either (i) multiple loops can produce GME, or (ii) the local correlation (matter sector) plays a crucial role in GME. In Sec.~\ref{sec:loop-and-matter-forbid-fsp}, we show that the 1-form Wilson symmetry (gauge part) together with the local correlation (matter part) forbids a state from being fully separable, implying that the matter part indeed suppresses the separability. In Secs.~\ref{sec:bisep-in-kitaev} and \ref{sec:yk-model-separability}, we examine the separability of the reduced density matrix of both the Kitaev model and the Yao-Kivelson model. We have three major observations. First, the subregion containing no loops is more likely to be fully separable. Second, the matter part per se is sufficient to make the reduced density matrix not fully separable if the subregion contains a loop. This discriminates loopy and non-loopy regions at a level where the gauge part is not taken into consideration. Lastly, a Wilson loop together with the matter part makes the state inseparable with respect to any bipartition of the subregion. A short summary concluding these observations is that \textbf{the ability of the matter and gauge parts to make the reduced density matrix genuinely multipartite entangled forms a hierarchy}: 
+We partly answer the above questions layer by layer in the following sections. In Sec.~\ref{sec:a-single-loop-is-separable}, we show that a region containing only a single loop without any local correlation is not genuinely multipartite entangled. This observation implies two possibilities: either (i) multiple loops can produce GME, or (ii) the local correlation (matter sector) plays a crucial role in GME. In Sec.~\ref{sec:loop-and-matter-forbid-fsp}, we show that the 1-form Wilson symmetry (gauge part) together with the local correlation (matter part) forbids a state from being fully separable, implying that the matter part indeed suppresses the separability. In Secs.~\ref{sec:bisep-in-kitaev} and \ref{sec:yk-model-separability}, we examine the separability of the reduced density matrix of both the Kitaev model and the Yao-Kivelson model. We have three major observations. First, the subregion containing no loops is more likely to be fully separable. Second, the matter part per se is sufficient to make the reduced density matrix not fully separable if the subregion contains a loop. This discriminates loopy and non-loopy regions at a level where the gauge part is not taken into account. Lastly, a Wilson loop together with the matter part makes the state inseparable with respect to any bipartition of the subregion. A short summary concluding these observations is that \textbf{the ability of the matter and gauge parts to make the reduced density matrix genuinely multipartite entangled forms a hierarchy}: 
 \begin{enumerate}
     \item A non-loopy subregion is more likely to be separable.
     \item A single Wilson loop without matter is not sufficient to produce GME.
@@ -756,9 +756,8 @@ i\sigma^z_1\sigma^y_2\sigma^x_3
 \]
 The matter part of $\varrho_A$ can be decomposed as follows
 \[
-\varrho_A
+\varrho_A^{(\mrm{m})}
 =
-2\lr{\frac{\mathds{1} + iW_\triangle}{2}}
 \sum_{s_1, s_2, s_3} 
 \frac{1}{2^3}
 \rho_1(s_3, s_1) \otimes \rho_2(s_1, s_2) \otimes \rho_3(s_2, s_3)
@@ -768,8 +767,8 @@ where
     \left\{
     \begin{aligned}
         & \rho_1(s_3, s_1) = \frac{\mathds{1} + s_3 \mathfrak{C}_z^{(2)} \sigma^z_1 + s_1 \mathfrak{C}_x^{(1)} \sigma^x_1}{2} \\
-        & \rho_1(s_1, s_2) = \frac{\mathds{1} + s_1 \mathfrak{C}_x^{(2)} \sigma^x_2 + s_2 \mathfrak{C}_y^{(1)} \sigma^y_2}{2}\\
-        & \rho_1(s_3, s_1) = \frac{\mathds{1} + s_2 \mathfrak{C}_y^{(2)} \sigma^y_3 + s_3 \mathfrak{C}_z^{(1)} \sigma^z_3}{2}
+        & \rho_2(s_1, s_2) = \frac{\mathds{1} + s_1 \mathfrak{C}_x^{(2)} \sigma^x_2 + s_2 \mathfrak{C}_y^{(1)} \sigma^y_2}{2}\\
+        & \rho_2(s_3, s_1) = \frac{\mathds{1} + s_2 \mathfrak{C}_y^{(2)} \sigma^y_3 + s_3 \mathfrak{C}_z^{(1)} \sigma^z_3}{2}
     \end{aligned}
     \right.
 \end{equation}
