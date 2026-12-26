@@ -6,6 +6,8 @@ This repository contains the manuscript and supplementary materials for a study 
 
 We investigate how local matter correlations and non-local gauge structures contribute to multipartite entanglement. In the Yao-Kivelson model, a non-loopy subregion consisting of three spins is shown to be fully separable. On the other hand, we show that a single Wilson loop associated with the gauge sector, in the absence of matter correlations, is fully separable and is therefore insufficient to generate GME. Instead, the interplay between the 1-form Wilson symmetry and short-range local correlations can obstruct full separability in subregions containing loops. The analysis further indicates that, while local matter correlations can make a loopy subregion non-fully-separable, incorporating a Wilson loop can violate positive-partial-transpose (PPT) criteria. These results highlight the role of non-local gauge loops interacting with local matter correlations in generating genuine multipartite entanglement in topological spin liquids.
 
+Click [here](./note.pdf) to see the manuscript for further details of this research.
+
 ## Repository contents
 
 - `note.tex`: LaTeX source of the manuscript.
